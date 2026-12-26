@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>小黑黑 .psd / .ai 線上看圖＋轉換帶圖層 PDF 工具（免安裝 Adobe）</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,55 +11,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light dark;
-        --bg: #eef1f5;
-        --surface: #ffffff;
-        --surface-2: #e3e8ef;
-        --ink: #17202b;
-        --muted: #5b6b7d;
-        --line: #cfd8e2;
-        --ai: #e8710a;
-        --ai-ink: #9a4a00;
-        --ai-bg: #fff1e2;
-        --psd: #0b6fc4;
-        --psd-ink: #07548f;
-        --psd-bg: #e2f0fc;
-        --ok: #157347;
-        --ok-bg: #e2f3e9;
-        --bad: #b02a2a;
-        --bad-bg: #fbe7e7;
-        --checker-a: #ffffff;
-        --checker-b: #c9d2dc;
-        --shadow: 0 10px 30px rgba(23, 32, 43, 0.10);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0e1319;
-          --surface: #18212c;
-          --surface-2: #222f3e;
-          --ink: #edf3f9;
-          --muted: #9db0c3;
-          --line: #314253;
-          --ai: #ff9a3d;
-          --ai-ink: #ffb877;
-          --ai-bg: #33210f;
-          --psd: #4db2ff;
-          --psd-ink: #93cfff;
-          --psd-bg: #102a42;
-          --ok: #4cc38a;
-          --ok-bg: #12301f;
-          --bad: #ff8585;
-          --bad-bg: #3a1717;
-          --checker-a: #2a3644;
-          --checker-b: #1a232f;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
+        color-scheme: dark;
+        /* 小黑黑工具箱風格（主頁為準）：偏紅紫底 + 粉紅邊框微光，見風格指南 */
+        --bg: #2a0d2b;
+        --bg-2: #4a1436;
+        --surface: rgba(76, 28, 66, 0.58);
+        --surface-2: rgba(122, 42, 92, 0.45);
+        --ink: #fff0f6;
+        --muted: #e6bfd4;
+        --line: rgba(255, 122, 182, 0.42);
+        --pink: #ff7ab6;
+        --ai: #ff6fa5;
+        --ai-ink: #ffb9d6;
+        --ai-bg: rgba(122, 36, 84, 0.42);
+        --psd: #c084fc;
+        --psd-ink: #e0bfff;
+        --psd-bg: rgba(120, 44, 130, 0.42);
+        --ok: #7fe3b1;
+        --ok-bg: rgba(24, 92, 62, 0.45);
+        --bad: #ff9d9d;
+        --bad-bg: rgba(120, 32, 48, 0.45);
+        --checker-a: #4d2448;
+        --checker-b: #351634;
+        --shadow: 0 10px 30px rgba(26, 4, 22, 0.45), 0 0 0 1px rgba(255, 122, 182, 0.07), 0 0 24px rgba(255, 80, 150, 0.10);
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        background: var(--bg);
+        background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 340px, #1e081f 100%); min-height: 100dvh;
         color: var(--ink);
         font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
         line-height: 1.55;
@@ -88,7 +68,7 @@
         display: inline-block; font-size: 15px; font-weight: 900;
         padding: 6px 16px; border-radius: 999px;
       }
-      .subtitle-main { background: var(--ink); color: var(--bg); font-size: 16px; padding: 8px 20px; }
+      .subtitle-main { background: linear-gradient(135deg, #a21caf, #e11d63); color: #fff; box-shadow: 0 4px 18px rgba(225, 29, 99, 0.38); font-size: 16px; padding: 8px 20px; }
       .subtitle-sub { background: var(--psd-bg); color: var(--psd-ink); align-self: center; }
       .lede { color: var(--muted); font-size: 16px; margin: 0 0 20px; }
       .lede strong { color: var(--ink); }
@@ -101,7 +81,7 @@
         transition: border-color .15s ease, background .15s ease, transform .15s ease;
         font: inherit; color: inherit;
       }
-      .dropzone:hover, .dropzone:focus-visible { border-color: var(--psd); outline: none; }
+      .dropzone:hover, .dropzone:focus-visible { border-color: var(--pink); outline: none; }
       .dropzone.dragging { border-color: var(--ai); background: var(--ai-bg); transform: scale(1.01); }
       .chips { display: flex; gap: 14px; justify-content: center; margin-bottom: 16px; }
       .chip {
@@ -115,7 +95,7 @@
       .pick-btn {
         display: inline-flex; align-items: center; justify-content: center;
         min-height: 56px; padding: 12px 34px; margin-top: 18px; border-radius: 999px;
-        background: var(--ink); color: var(--bg); font-size: 18px; font-weight: 900;
+        background: linear-gradient(135deg, #a21caf, #e11d63); color: #fff; font-size: 18px; box-shadow: 0 6px 20px rgba(225, 29, 99, 0.38); font-weight: 900;
       }
       .privacy { text-align: center; color: var(--muted); font-size: 14px; margin: 12px 4px 0; }
 
@@ -157,8 +137,8 @@
       }
       .big-btn:active { transform: translateY(1px); }
       .big-btn[disabled] { opacity: .6; cursor: wait; }
-      .big-btn-ai { background: var(--ai); }
-      .big-btn-psd { background: var(--psd); }
+      .big-btn-ai { background: linear-gradient(135deg, #be123c, #f43f8e); }
+      .big-btn-psd { background: linear-gradient(135deg, #86198f, #d946ef); }
       .big-btn-outline {
         background: transparent; color: var(--psd-ink);
         border: 2px solid var(--psd); margin-top: 12px; font-size: 17px; min-height: 54px;
@@ -179,7 +159,7 @@
       .preview-wrap.pdf { background: var(--surface-2); padding: 12px; }
       .preview-wrap canvas {
         max-width: 100%; height: auto; display: block; background: #fff; cursor: zoom-in;
-        box-shadow: 0 4px 18px rgba(23, 32, 43, 0.18);
+        box-shadow: 0 4px 18px rgba(26, 4, 22, 0.4);
       }
       .preview-wrap .pdf-frame { width: 100%; height: min(72vh, 640px); border: 0; background: #fff; display: block; }
       .preview-loading { color: var(--muted); font-size: 15px; font-weight: 700; margin: 26px 10px; text-align: center; }
@@ -201,7 +181,7 @@
       /* ---------- lightbox ---------- */
       .lightbox {
         position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
-        background: rgba(9, 13, 19, 0.94);
+        background: rgba(34, 8, 30, 0.95);
       }
       .lightbox[hidden] { display: none; }
       .lightbox-bar {
@@ -210,7 +190,7 @@
         padding-bottom: 10px;
       }
       .lightbox-cap {
-        flex: 1; min-width: 0; color: #eef3f9; font-size: 15px; font-weight: 700;
+        flex: 1; min-width: 0; color: #fff0f6; font-size: 15px; font-weight: 700;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .lightbox .tool-btn { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
@@ -221,7 +201,7 @@
       }
       .lightbox-scroll img {
         display: block; margin: 0 auto; max-width: 100%; max-height: calc(100dvh - 96px);
-        background: repeating-conic-gradient(#3a4656 0% 25%, #242e3b 0% 50%) 0 0 / 22px 22px;
+        background: repeating-conic-gradient(#4d2448 0% 25%, #2e122e 0% 50%) 0 0 / 22px 22px;
       }
       .lightbox-scroll img.actual { max-width: none; max-height: none; }
 
@@ -255,7 +235,7 @@
       .layer-btn {
         flex: 1 1 150px; min-height: 50px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
         font: inherit; font-size: 15.5px; font-weight: 900;
-        border: none; background: var(--psd); color: #fff;
+        border: none; background: linear-gradient(135deg, #86198f, #d946ef); color: #fff;
       }
       .layer-btn.secondary { background: transparent; color: var(--psd-ink); border: 1.5px solid var(--psd); flex: 0 1 130px; }
       .layer-btn:active { transform: translateY(1px); }
